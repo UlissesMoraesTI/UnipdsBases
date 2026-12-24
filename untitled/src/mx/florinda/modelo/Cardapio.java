@@ -2,40 +2,70 @@ package mx.florinda.modelo;
 
 import mx.florinda.modelo.isento.ItemCardapioIsento;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 public class Cardapio {
 
     private ItemCardapio[] itens;
 
-    public Cardapio() {
-        ItemCardapio item1 = new ItemCardapio(1L, "Refresco do Chaves",
-                "Suco de Limão que parece de tamarindo e tem gosto de groselha.", 2.99, CategoriaCardapio.BEBIDAS);
-        ItemCardapio item2 = new ItemCardapio(2L, "Sanduíche de Presunto do Chaves",
-                "Sanduíche de presunto simples, mas feito com muito amor.", 3.50, CategoriaCardapio.PRATOS_PRINCIPAIS);
-        item2.setPromocao(2.99);
-        ItemCardapio item3 = new ItemCardapio(3L, "Torta de Frango da Dona Florinda",
-                "Torta de Frango com recheio cremoso e massa crocante.", 12.99, CategoriaCardapio.PRATOS_PRINCIPAIS);
-        item3.setPromocao(10.99);
-        ItemCardapioIsento item4 = new ItemCardapioIsento(4L, "Pipoca do Quico",
-                "Balde de pipoca preparado com carinho pelo Quico.", 4.99, CategoriaCardapio.PRATOS_PRINCIPAIS);
-        item4.setPromocao(3.99);
-        ItemCardapio item5 = new ItemCardapio(5L, "Água de Jamaica",
-                "Água aromatizada com hibisco e toque de açúcar.", 2.50, CategoriaCardapio.BEBIDAS);
-        item5.setPromocao(2.00);
-        ItemCardapioIsento item6 = new ItemCardapioIsento(6L, "Churros do Chaves",
-                "Churros recheados com doce de leite, clássicos e irresistíveis.", 4.99, CategoriaCardapio.SOBREMESAS);
-        item6.setPromocao(3.99);
-        ItemCardapioIsento item7 = new ItemCardapioIsento(7L, "Tacos de Carnitas",
-                "Tacos recheados com carne tenra", 25.90, CategoriaCardapio.PRATOS_PRINCIPAIS);
+    public Cardapio(String nomeArquivo) throws IOException {
 
-        itens = new ItemCardapio[7];
-        itens[0] = item1;
-        itens[1] = item2;
-        itens[2] = item3;
-        itens[3] = item4;
-        itens[4] = item5;
-        itens[5] = item6;
-        itens[6] = item7;
+        IO.println(nomeArquivo);
+
+        Path arquivo = Path.of(nomeArquivo);
+        //IO.println("Procurando em: " + arquivo.toAbsolutePath());
+        //IO.println("Existe? " + Files.exists(arquivo));
+
+        String conteudoArquivo = Files.readString(arquivo);
+
+        String[] linhasArquivo = conteudoArquivo.split("\n");
+
+        itens = new ItemCardapio[linhasArquivo.length];
+
+        for (int i = 0;  i < linhasArquivo.length; i++) {
+
+            String linha = linhasArquivo[i];
+            if (nomeArquivo.endsWith(".csv")) {
+                // Processamento CSV
+
+                String[] partes = linha.split(";");
+
+                long id = Long.parseLong(partes[0]);
+                String nome = partes[1];
+                String descricao = partes[2];
+                double preco = Double.parseDouble(partes[3]) ;
+                CategoriaCardapio categoria = CategoriaCardapio.valueOf(partes[4]);
+
+                ItemCardapio item;
+
+                boolean impostoIsento = Boolean.parseBoolean(partes[7]);
+                if (impostoIsento) {
+                    item = new ItemCardapioIsento(id, nome, descricao,preco, categoria);
+                } else {
+                    item = new ItemCardapio(id, nome, descricao,preco, categoria);
+                }
+
+                boolean emPromocao = Boolean.parseBoolean(partes[5]) ;
+
+                if (emPromocao) {
+                    double precoComDesconto = Double.parseDouble(partes[6]) ;
+                    item.setPromocao(precoComDesconto);
+                }
+
+                itens[i] = item;
+
+            } else if (nomeArquivo.endsWith(".json")) {
+                // Processamento JSON
+
+            } else {
+                IO.println("Extensão inválida: " + nomeArquivo);
+            }
+            IO.println("Linha " + i + " = " + linha);
+        }
     }
+
     public double getSomaDosPrecos() {
         double totalDePrecos = 0.0;
         for (ItemCardapio item : itens) {
