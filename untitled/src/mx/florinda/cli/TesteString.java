@@ -29,7 +29,7 @@ public class TesteString {
         }
 
         IO.println(nomeItem1 == "Refresco do Chaves");
-        String nomeItemDigitado = IO.readln("Digite:" );
+        String nomeItemDigitado = IO.readln("Digite:");
         IO.println(nomeItem1 == nomeItemDigitado);
         IO.println(nomeItem1.equals(nomeItemDigitado));
         IO.println(nomeItem1.equalsIgnoreCase(nomeItemDigitado));

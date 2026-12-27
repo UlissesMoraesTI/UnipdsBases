@@ -1,68 +1,25 @@
 package mx.florinda.modelo;
 
-import mx.florinda.modelo.isento.ItemCardapioIsento;
+import mx.florinda.leitor.FabricaLeitorItensCardapio;
+import mx.florinda.leitor.LeitorItensCardapio;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 
 public class Cardapio {
 
-    private ItemCardapio[] itens;
+    private final ItemCardapio[] itens;
 
     public Cardapio(String nomeArquivo) throws IOException {
 
-        IO.println(nomeArquivo);
+        var fabricaLeitor = new FabricaLeitorItensCardapio();
+        LeitorItensCardapio leitor = fabricaLeitor.criaLeitor(nomeArquivo);
 
-        Path arquivo = Path.of(nomeArquivo);
-        //IO.println("Procurando em: " + arquivo.toAbsolutePath());
-        //IO.println("Existe? " + Files.exists(arquivo));
-
-        String conteudoArquivo = Files.readString(arquivo);
-
-        String[] linhasArquivo = conteudoArquivo.split("\n");
-
-        itens = new ItemCardapio[linhasArquivo.length];
-
-        for (int i = 0;  i < linhasArquivo.length; i++) {
-
-            String linha = linhasArquivo[i];
-            if (nomeArquivo.endsWith(".csv")) {
-                // Processamento CSV
-
-                String[] partes = linha.split(";");
-
-                long id = Long.parseLong(partes[0]);
-                String nome = partes[1];
-                String descricao = partes[2];
-                double preco = Double.parseDouble(partes[3]) ;
-                CategoriaCardapio categoria = CategoriaCardapio.valueOf(partes[4]);
-
-                ItemCardapio item;
-
-                boolean impostoIsento = Boolean.parseBoolean(partes[7]);
-                if (impostoIsento) {
-                    item = new ItemCardapioIsento(id, nome, descricao,preco, categoria);
-                } else {
-                    item = new ItemCardapio(id, nome, descricao,preco, categoria);
-                }
-
-                boolean emPromocao = Boolean.parseBoolean(partes[5]) ;
-
-                if (emPromocao) {
-                    double precoComDesconto = Double.parseDouble(partes[6]) ;
-                    item.setPromocao(precoComDesconto);
-                }
-
-                itens[i] = item;
-
-            } else if (nomeArquivo.endsWith(".json")) {
-                // Processamento JSON
-
-            } else {
-                IO.println("Extensão inválida: " + nomeArquivo);
-            }
-            IO.println("Linha " + i + " = " + linha);
+        if (leitor != null) {
+            itens = leitor.processaArquivo(nomeArquivo);
+        }
+        else {
+            IO.println("A extenção do arquivo é inválido: " + nomeArquivo);
+            itens = new ItemCardapio[0];
         }
     }
 
@@ -96,10 +53,12 @@ public class Cardapio {
     }
 
     public ItemCardapio getItemPorId(long idSelecionado) {
+
         return itens[((int) idSelecionado) - 1];
     }
 
     public ItemCardapio[] getItens() {
+
         return itens;
     }
 }

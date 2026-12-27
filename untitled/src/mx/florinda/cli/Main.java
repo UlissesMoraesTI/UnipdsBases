@@ -25,9 +25,9 @@ void main() throws IOException {
     IO.println(itemSelecionado.getDescricao());
 
     if (itemSelecionado.isEmPromocao()) {
-        IO.println("Em promoção " + String.format("%.2f",itemSelecionado.getPrecoComDesconto()) + " " + String.format("%.2f", itemSelecionado.getPreco()));
+        IO.println("Em promoção " + String.format("%.2f", itemSelecionado.getPrecoComDesconto()) + " " + String.format("%.2f", itemSelecionado.getPreco()));
     } else {
-        IO.println(String.format("%.2f",itemSelecionado.getPreco()));
+        IO.println(String.format("%.2f", itemSelecionado.getPreco()));
     }
 
     IO.println("Preco..: " + itemSelecionado.getPreco());
@@ -43,15 +43,15 @@ void main() throws IOException {
 
     double[] precos = new double[7];
 
-    precos[0] =  2.99;
-    precos[1] =  3.50;
+    precos[0] = 2.99;
+    precos[1] = 3.50;
     precos[2] = 12.99;
-    precos[3] =  4.99;
-    precos[4] =  2.50;
-    precos[5] =  4.99;
+    precos[3] = 4.99;
+    precos[4] = 2.50;
+    precos[5] = 4.99;
     precos[6] = 25.90;
 
-    boolean[] emPromocao = { false, true, true, true, true, true, false };
+    boolean[] emPromocao = {false, true, true, true, true, true, false};
 
     IO.println("Soma dos preços...........: " + cardapio.getSomaDosPrecos());
     IO.println("Total de itens em promoção: " + cardapio.getTotalDeItensEmPromocao());

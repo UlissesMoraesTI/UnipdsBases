@@ -10,7 +10,7 @@ public class ItemCardapio {
     private CategoriaCardapio categoria;
 
     //construtor
-    protected ItemCardapio(long id, String nome, String descricao, double preco, CategoriaCardapio categoria) {
+    public ItemCardapio(long id, String nome, String descricao, double preco, CategoriaCardapio categoria) {
         this.id = id;
         this.nome = nome;
         this.descricao = descricao;
@@ -21,7 +21,7 @@ public class ItemCardapio {
     //metodos
 
     public double getPorcentagemDesconto() {
-        return (preco - precoComDesconto ) / preco;
+        return (preco - precoComDesconto) / preco;
     }
 
     public CategoriaCardapio obtemNomeCategoria() {
@@ -37,7 +37,7 @@ public class ItemCardapio {
         double imposto;
         if (emPromocao) {
             imposto = precoComDesconto * 0.10;
-        } else  {
+        } else {
             imposto = preco * 0.10;
         }
         return imposto;

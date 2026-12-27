@@ -1,5 +1,7 @@
 # Curso - Java Applied Engineering
+
 PÓS-GRADUAÇÃO JAVA ELITE
+
 - Bases
 
 <h1>   
@@ -8,8 +10,9 @@ PÓS-GRADUAÇÃO JAVA ELITE
 </h1>
 
 ## Ferramentas
+
 [![GitHub](https://img.shields.io/badge/GitHub-000?style=for-the-badge&logo=github&logoColor=30A3DC)](https://docs.github.com/)
-[![Git](https://img.shields.io/badge/Git-000?style=for-the-badge&logo=git&logoColor=E94D5F)](https://git-scm.com/doc) 
+[![Git](https://img.shields.io/badge/Git-000?style=for-the-badge&logo=git&logoColor=E94D5F)](https://git-scm.com/doc)
 
 01. Criar repositório no GIT
 
@@ -17,7 +20,8 @@ PÓS-GRADUAÇÃO JAVA ELITE
 
 03. git init no seu projeto via terminal
 
-04. git remote <enter>  (Não aparecendo nada está certo, significa que não existe nenhum repositório remoto amarrado a esta pasta)
+04. git remote <enter>  (Não aparecendo nada está certo, significa que não existe nenhum repositório remoto amarrado a
+    esta pasta)
 
 05. git remote add origin URL
 
@@ -46,7 +50,7 @@ PÓS-GRADUAÇÃO JAVA ELITE
 17. Tipos de Commit: git commit -m "feat: descrever manutenção"
 
 | Commit   | Objetivo                                                    |
-| -------- | ----------------------------------------------------------- | 
+|----------|-------------------------------------------------------------|
 | feat     | Adicionar uma nova funcionalidade ao projeto                |
 | fix      | Correção de bugs do projeto                                 | 
 | docs     | Manutenção na documentação do projeto                       |
@@ -54,7 +58,6 @@ PÓS-GRADUAÇÃO JAVA ELITE
 | refactor | Melhorias no código fonte, sem alteração de funcionalidades |
 | test     | Manutenção nos testes do projeto                            |
 | cleanup  | Remoção de códigos comentados, limpeza do código fonte      |
-
 
 # Ulisses Moraes Dos Reis Souza
 
@@ -94,7 +97,6 @@ Analista de sistemas há 28 anos, Sr em Tecnologias voltadas para MAINFRAME.
 ![Spring](https://img.shields.io/badge/spring-%236DB33F.svg?style=for-the-badge&logo=spring&logoColor=white)
 ![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)
 ![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-
 
 ## Banco de Dados:
 
