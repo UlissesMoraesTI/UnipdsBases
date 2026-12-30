@@ -1,26 +1,15 @@
 package mx.florinda.modelo;
 
-import mx.florinda.leitor.FabricaLeitorItensCardapio;
 import mx.florinda.leitor.LeitorItensCardapio;
-
-import java.io.IOException;
 
 public class Cardapio {
 
     private final ItemCardapio[] itens;
 
-    public Cardapio(String nomeArquivo) throws IOException {
+    public Cardapio(String nomeArquivo) throws Exception {
 
-        var fabricaLeitor = new FabricaLeitorItensCardapio();
-        LeitorItensCardapio leitor = fabricaLeitor.criaLeitor(nomeArquivo);
-
-        if (leitor != null) {
-            itens = leitor.processaArquivo(nomeArquivo);
-        }
-        else {
-            IO.println("A extenção do arquivo é inválido: " + nomeArquivo);
-            itens = new ItemCardapio[0];
-        }
+        LeitorItensCardapio leitor = LeitorItensCardapio.criaLeitor(nomeArquivo);
+            itens = leitor.processaArquivo();
     }
 
     public double getSomaDosPrecos() {

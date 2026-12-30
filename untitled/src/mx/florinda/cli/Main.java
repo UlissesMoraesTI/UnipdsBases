@@ -1,7 +1,7 @@
 import mx.florinda.modelo.Cardapio;
 import mx.florinda.modelo.ItemCardapio;
 
-void main() throws IOException {
+void main() throws Exception {
 
     String nomeArquivo = IO.readln("Digite o nome do arquivo: ");
 
