@@ -10,7 +10,7 @@ public class TesteVetor {
         for (int i = 0; i < notas.length; i++) {
 
             System.out.println("Informe a nota[" + i + "] ");
-            notas[i] = teclado.nextInt();
+            notas[i] = teclado.nextDouble();
         }
 
         int ind = 0;
